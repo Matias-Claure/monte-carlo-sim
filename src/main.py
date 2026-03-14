@@ -102,7 +102,11 @@ def run(args: argparse.Namespace) -> int:
         from src.data_loader import download_adjusted_close
         from src.estimators import compute_log_returns, estimate_gbm_parameters
         from src.metrics import summarize_final_prices
-        from src.plots import save_final_price_histogram, save_simulated_paths_plot
+        from src.plots import (
+            save_all_paths_equity_plot,
+            save_final_price_histogram,
+            save_simulated_paths_plot,
+        )
         from src.simulator import simulate_price_paths
     except ModuleNotFoundError as error:
         missing_package = getattr(error, "name", "a required package")
@@ -147,6 +151,7 @@ def run(args: argparse.Namespace) -> int:
 
     output_dir = ensure_output_dir(args.output_dir)
     paths_path = output_dir / "simulated_paths.png"
+    all_paths_path = output_dir / "all_simulated_paths.png"
     histogram_path = output_dir / "final_price_histogram.png"
 
     save_simulated_paths_plot(
@@ -154,6 +159,13 @@ def run(args: argparse.Namespace) -> int:
         ticker=ticker,
         horizon_days=args.days,
         output_path=paths_path,
+        show=args.show,
+    )
+    save_all_paths_equity_plot(
+        paths=paths,
+        ticker=ticker,
+        horizon_days=args.days,
+        output_path=all_paths_path,
         show=args.show,
     )
     save_final_price_histogram(
@@ -166,6 +178,7 @@ def run(args: argparse.Namespace) -> int:
 
     print("Saved plots")
     print(f"  Paths chart: {paths_path}")
+    print(f"  All outcomes equity chart: {all_paths_path}")
     print(f"  Final price histogram: {histogram_path}")
     return 0
 

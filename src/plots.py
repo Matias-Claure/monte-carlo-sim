@@ -45,6 +45,35 @@ def save_simulated_paths_plot(
     plt.close(fig)
 
 
+def save_all_paths_equity_plot(
+    paths: np.ndarray,
+    ticker: str,
+    horizon_days: int,
+    output_path: Path,
+    show: bool = False,
+) -> None:
+    """Save a time-versus-equity chart with every simulated outcome overlaid."""
+    path_count = paths.shape[1]
+    alpha = min(0.20, max(0.01, 120.0 / max(path_count, 1)))
+    median_path = np.median(paths, axis=1)
+
+    fig, ax = plt.subplots(figsize=(12, 7))
+    ax.plot(paths, linewidth=0.35, alpha=alpha, color="#1f77b4")
+    ax.plot(median_path, linewidth=2.5, color="#111111", label="Median path")
+    ax.set_title(f"{ticker} Time vs Equity Across All Simulated Outcomes")
+    ax.set_xlabel("Trading Days")
+    ax.set_ylabel("Equity / Simulated Price")
+    ax.grid(True, alpha=0.3)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(output_path, dpi=150)
+
+    if show:
+        plt.show()
+
+    plt.close(fig)
+
+
 def save_final_price_histogram(
     final_prices: np.ndarray,
     ticker: str,

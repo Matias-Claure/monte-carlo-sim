@@ -11,8 +11,9 @@ Given a ticker such as `AAPL`, `MSFT`, `NVDA`, or `SPY`, the program:
 3. Estimates annualized drift and annualized volatility from the historical returns.
 4. Simulates future prices with geometric Brownian motion (GBM).
 5. Prints summary risk metrics from the final simulated price distribution.
-6. Saves two charts to the `outputs/` directory:
+6. Saves charts to the `outputs/` directory:
    - `simulated_paths.png`
+   - `all_simulated_paths.png`
    - `final_price_histogram.png`
 
 ## Project structure
@@ -146,6 +147,12 @@ The VaR-style metric is reported as:
 
 - Shows a sample of the simulated paths over the forecast horizon.
 - Helps you see the spread of possible trajectories, not just the ending prices.
+
+`all_simulated_paths.png`
+
+- Shows every simulated outcome on a single time-versus-equity graph.
+- Lets you see the full envelope of possible paths on one chart.
+- Includes a darker median path line to make the center of the distribution easier to read.
 
 `final_price_histogram.png`
 
